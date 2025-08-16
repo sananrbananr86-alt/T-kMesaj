@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TıkMesaj - Gerçek Zamanlı Mesajlaşma</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="login-screen">
+            <div class="login-container">
+                <div class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <h1>TıkMesaj</h1>
+                </div>
+                <p class="subtitle">Anında mesajlaşmaya başlayın</p>
+                <div class="login-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="usernameInput" placeholder="Kullanıcı adınızı girin" maxlength="20">
+                    </div>
+                    <button id="joinButton" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sohbete Katıl
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Screen -->
+        <div id="chatScreen" class="chat-screen hidden">
+            <!-- Header -->
+            <div class="chat-header">
+                <div class="header-left">
+                    <div class="logo-small">
+                        <i class="fas fa-bolt"></i>
+                        <span>TıkMesaj</span>
+                    </div>
+                </div>
+                <div class="header-center">
+                    <div class="online-indicator">
+                        <span class="dot"></span>
+                        <span id="onlineCount">0</span> kişi çevrimiçi
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button id="leaveButton" class="btn-leave">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Çıkış
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Container -->
+            <div class="messages-container">
+                <div id="messagesArea" class="messages-area">
+                    <div class="welcome-message">
+                        <i class="fas fa-comments"></i>
+                        <h3>TıkMesaj'a Hoş Geldiniz!</h3>
+                        <p>Gerçek zamanlı mesajlaşmaya başlayın</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message Input -->
+            <div class="message-input-container">
+                <div class="message-input-wrapper">
+                    <input type="text" id="messageInput" placeholder="Mesajınızı yazın..." maxlength="500">
+                    <button id="sendButton" class="btn-send">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="loading-screen hidden">
+            <div class="loading-spinner">
+                <i class="fas fa-bolt"></i>
+                <p>Bağlanıyor...</p>
+            </div>
+        </div>
+
+        <!-- Error Screen -->
+        <div id="errorScreen" class="error-screen hidden">
+            <div class="error-container">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Bağlantı Hatası</h3>
+                <p id="errorMessage">Sunucuya bağlanılamadı. Lütfen daha sonra tekrar deneyin.</p>
+                <button id="retryButton" class="btn-primary">
+                    <i class="fas fa-redo"></i>
+                    Tekrar Dene
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
